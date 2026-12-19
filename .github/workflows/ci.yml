@@ -102,7 +102,7 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Release
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           version-script: pnpm run changeset:version
