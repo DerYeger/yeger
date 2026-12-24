@@ -161,15 +161,13 @@ export function GET(req: NextRequest) {
   // Accept both comma-separated and repeated parameters
   const tasksParam = url.searchParams.getAll('tasks')
   const tasks: string[] = []
-  if (tasksParam.length > 0) {
-    for (const t of tasksParam) {
-      tasks.push(
-        ...t
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean),
-      )
-    }
+  for (const t of tasksParam) {
+    tasks.push(
+      ...t
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    )
   }
   const filter = url.searchParams.get('filter') ?? undefined
   const force = ['1', 'true', 'yes'].includes((url.searchParams.get('force') ?? '').toLowerCase())
