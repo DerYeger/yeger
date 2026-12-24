@@ -496,8 +496,8 @@ catalogs:
       specifier: 4.3.5
       version: 4.3.5
     taze:
-      specifier: 21.3.0
-      version: 21.3.0
+      specifier: 21.4.0
+      version: 21.4.0
     tsdown:
       specifier: 0.23.11
       version: 0.23.11
@@ -514,8 +514,8 @@ catalogs:
       specifier: 6.0.3
       version: 6.0.3
     use-debounce:
-      specifier: 10.1.1
-      version: 10.1.1
+      specifier: 10.1.2
+      version: 10.1.2
     use-local-storage:
       specifier: 3.0.0
       version: 3.0.0
@@ -604,7 +604,7 @@ importers:
         version: 15.6.0
       taze:
         specifier: 'catalog:'
-        version: 21.3.0
+        version: 21.4.0
       turbo:
         specifier: 'catalog:'
         version: 2.11.17
@@ -846,7 +846,7 @@ importers:
         version: 2.2.7
       use-debounce:
         specifier: 'catalog:'
-        version: 10.1.1(react@19.3.1)
+        version: 10.1.2(react@19.3.1)
       use-local-storage:
         specifier: 'catalog:'
         version: 3.0.0(react@19.3.1)
@@ -2241,8 +2241,8 @@ packages:
   '@fontsource/readex-pro@5.3.1':
     resolution: {integrity: sha512-uZZ7CV8z6CEWTXjVvNrhZ1PADbvXdZ3ZlPZxD3YZkEKvEMGVuw+IAW+tW5tH9eGWrYm6Tch0KUK3Ac6JeagEiQ==}
 
-  '@henrygd/queue@1.2.0':
-    resolution: {integrity: sha512-jW/BLSTpcvExDhqJGxtIPgGr2O0IFF8XUNDwEbfCfhrXT8a4xztQ9Lv6U/vbYzYC0xVWn+3zv6YnLUh3bEFUKA==}
+  '@henrygd/queue@1.2.1':
+    resolution: {integrity: sha512-7cwj1aGKw/QROMIXBMZYLketKkFmeiEXyGu0EmnRkH4B8jPK/3nyubEAs3NbYpF3svT3qoJuKAR3JBp5mJAmQw==}
 
   '@iconify-json/hugeicons@1.2.37':
     resolution: {integrity: sha512-PtvG5JJqiqeHLwzM5A0B8bQ+ODsK15T6BNjNsAWC48vuVcBKD8GsfBydKZhHmeLYCWCaF7gOjy+wGbnPZUwnmA==}
@@ -7965,8 +7965,8 @@ packages:
     resolution: {integrity: sha512-lkukzdoGngZHJZXxW4S/E4Fp9ghTDlyZXrQGRNoJ/LXvDKcXUTq2sg5yQe74po7Voea6n/IN09+wE/QvJMiifA==}
     engines: {node: '>=18'}
 
-  taze@21.3.0:
-    resolution: {integrity: sha512-9l1x5+weSLJvxO0ImL8hIukVbmNSotTS0Fe47J8TRucL+3htVIzh53YRMqQldsqYXHsBH90bca3LoXN1cLV6Ng==}
+  taze@21.4.0:
+    resolution: {integrity: sha512-OdVYggI3FmdNMJF3kJ/Df6eRimGLyyS4NCeg5NTtJIFqGJ4AEZ5+0w+PhQ5ETpCkb4W6fgUtuBlkn+RPfhNV1w==}
     hasBin: true
 
   teex@1.0.1:
@@ -8382,8 +8382,8 @@ packages:
   uqr@0.1.3:
     resolution: {integrity: sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==}
 
-  use-debounce@10.1.1:
-    resolution: {integrity: sha512-kvds8BHR2k28cFsxW8k3nc/tRga2rs1RHYCqmmGqb90MEeE++oALwzh2COiuBLO1/QXiOuShXoSN2ZpWnMmvuQ==}
+  use-debounce@10.1.2:
+    resolution: {integrity: sha512-q+nNvuiazCf7pr1OAj/pnQQC7fR/pusukkaH0X7cWyAWyqt6E4/Pz4YGeI+6RtGTWkrucat2AHT9Pa5BDOfyXA==}
     engines: {node: '>= 16.0.0'}
     peerDependencies:
       react: '*'
@@ -9457,7 +9457,7 @@ snapshots:
 
   '@fontsource/readex-pro@5.3.1': {}
 
-  '@henrygd/queue@1.2.0': {}
+  '@henrygd/queue@1.2.1': {}
 
   '@iconify-json/hugeicons@1.2.37':
     dependencies:
@@ -15417,13 +15417,12 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
-  taze@21.3.0:
+  taze@21.4.0:
     dependencies:
       '@antfu/ni': 30.7.0
-      '@henrygd/queue': 1.2.0
+      '@henrygd/queue': 1.2.1
       cac: 7.1.1
       obug: 3.0.0
-      ofetch: 1.5.1
       package-manager-detector: 1.10.0
       pathe: 2.0.3
       pnpm-workspace-yaml: 1.9.1
@@ -15899,7 +15898,7 @@ snapshots:
 
   uqr@0.1.3: {}
 
-  use-debounce@10.1.1(react@19.3.1):
+  use-debounce@10.1.2(react@19.3.1):
     dependencies:
       react: 19.3.1
 
