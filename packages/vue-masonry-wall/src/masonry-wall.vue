@@ -113,12 +113,13 @@ async function fillColumns(itemIndex: number, assignedRedrawId: number) {
     return
   }
   await nextTick()
-  if (currentRedrawId !== assignedRedrawId) {
+  if (currentRedrawId !== assignedRedrawId || !wall.value) {
     // Skip if a new redraw has been requested in parallel,
-    // e.g., in an onMounted hook during initial render
+    // e.g., in an onMounted hook during initial render,
+    // or if the component has been unmounted in the meantime
     return
   }
-  const columnDivs = [...wall.value!.children] as HTMLDivElement[]
+  const columnDivs = [...wall.value.children] as HTMLDivElement[]
   const target = columnDivs.reduce((prev, curr) =>
     curr.getBoundingClientRect().height < prev.getBoundingClientRect().height ? curr : prev,
   )
@@ -127,6 +128,10 @@ async function fillColumns(itemIndex: number, assignedRedrawId: number) {
 }
 
 async function redraw(force = false) {
+  if (!wall.value) {
+    // Component was unmounted
+    return
+  }
   const newColumnCount = columnCount()
   if (columns.value.length === newColumnCount && !force) {
     emit('redrawSkip')
@@ -135,6 +140,10 @@ async function redraw(force = false) {
   columns.value = createColumns(newColumnCount)
   const scrollY = scrollContainer ? scrollContainer.scrollTop : window.scrollY
   await fillColumns(0, ++currentRedrawId)
+  if (!wall.value) {
+    // Component was unmounted
+    return
+  }
   if (scrollContainer) {
     scrollContainer.scrollBy({ top: scrollY - scrollContainer.scrollTop })
   } else {
@@ -148,7 +157,9 @@ const resizeObserver =
 
 onMounted(async () => {
   await redraw()
-  resizeObserver?.observe(wall.value!)
+  if (wall.value) {
+    resizeObserver?.observe(wall.value)
+  }
 })
 
 onBeforeUnmount(() => resizeObserver?.unobserve(wall.value!))
@@ -164,7 +175,11 @@ watch([() => columnWidth, () => gap, () => minColumns, () => maxColumns], () => 
   <div
     ref="wall"
     class="masonry-wall"
-    :style="{ display: 'flex', gap: `${gap}px`, flexDirection: rtl ? 'row-reverse' : undefined }"
+    :style="{
+      display: 'flex',
+      gap: `${gap}px`,
+      flexDirection: rtl ? 'row-reverse' : undefined,
+    }"
   >
     <div
       v-for="(column, columnIndex) in columns"
