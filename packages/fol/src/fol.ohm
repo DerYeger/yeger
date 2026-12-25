@@ -6,7 +6,7 @@ FOL {
     | ImplicationFormula
 
   ImplicationFormula
-    = ImplicationFormula ("->" | "→") OrFormula -- implication
+    = OrFormula ("->" | "→") ImplicationFormula -- implication
     | OrFormula
 
   OrFormula
