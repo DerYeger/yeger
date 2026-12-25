@@ -1,5 +1,11 @@
 # @yeger/vue-masonry-wall
 
+## 6.1.6
+
+### Patch Changes
+
+- 97f004f: improve handling of unmounted state
+
 ## 6.1.5
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @yeger/fol
 
+## 1.1.9
+
+### Patch Changes
+
+- aa1f39c: parse implication as right-associative
+
 ## 1.1.8
 
 ### Patch Changes
